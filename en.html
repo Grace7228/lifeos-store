@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life OS — Local-first life system for Obsidian</title>
+<meta name="description" content="Life OS is an Obsidian plugin that turns goals, time, tasks, habits, notes and reviews into one local-first system. No account, no cloud, no telemetry.">
+<style>
+:root{color-scheme:light dark;--bg:#f6f3ed;--card:#fffdf9;--ink:#211f1b;--muted:#6c665c;--line:#e2dbcf;--accent:#a25326;--accent2:#2e6b62;--soft:#f0e7db;--shadow:0 12px 40px rgba(60,45,25,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--card:#1d1d20;--ink:#f2efe9;--muted:#aaa49b;--line:#37353a;--accent:#e0a06a;--accent2:#79bfae;--soft:#2a2621;--shadow:0 12px 40px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+background-image:radial-gradient(900px 420px at 18% -8%,rgba(162,83,38,.07),transparent 62%),radial-gradient(760px 380px at 88% 4%,rgba(46,107,98,.06),transparent 58%);background-repeat:no-repeat}
+a{color:var(--accent);text-decoration:none}h1,h2,h3,p{margin:0}
+.wrap{max-width:1040px;margin:auto;padding:0 26px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font-weight:800;font-size:18px}.nav a{color:var(--muted)}.nav .lang{font-size:13px}
+.hero{padding:58px 0 40px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--accent)}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--accent);opacity:.7}
+h1{font-size:clamp(34px,5vw,60px);line-height:1.14;letter-spacing:-1.5px;font-weight:800;margin-top:16px}
+h1 .hl{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:700px;margin:22px auto 0;color:var(--muted);font-size:17px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:15px;transition:transform .18s ease,box-shadow .18s ease}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(162,83,38,.28)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.shot{margin:42px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(60,45,25,.18)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:12px;color:var(--muted);padding:9px 14px;border-top:1px solid var(--line);text-align:left}
+.section{padding:52px 0;border-top:1px solid var(--line)}
+.section h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px}
+.card h3{font-size:16px;margin-bottom:8px}.card p{font-size:14px;color:var(--muted)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:16px;margin-top:26px}
+.pcard{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px}
+.pcard.best{border-color:var(--accent);box-shadow:var(--shadow)}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--accent2);font-weight:700;letter-spacing:.04em}
+.amount{font-size:38px;font-weight:800;color:var(--accent);line-height:1.2;margin:12px 0 6px;font-variant-numeric:tabular-nums}
+.pcard ul{margin:12px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+.pcard li{margin:4px 0}
+.buy{margin-top:30px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.buy h3{font-size:19px}
+.buy p{font-size:14px;color:var(--muted);margin-top:8px}
+.payrow{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.paybox{border:1px solid var(--line);border-radius:12px;padding:18px;background:color-mix(in srgb,var(--soft) 30%,transparent)}
+.paybox b{display:block;font-size:15px;margin-bottom:6px}
+.paybox span{font-size:13px;color:var(--muted)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:15px}
+.faq p{font-size:14px;color:var(--muted);margin-top:8px}
+footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.payrow{grid-template-columns:1fr}}
+
+/* 语言切换条 */
+.langbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:13px;padding:14px 0 0}
+.langbar span{color:var(--muted);margin-right:2px}
+.langbar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-weight:600;transition:all .18s}
+.langbar a:hover{border-color:var(--accent);color:var(--accent)}
+.langbar a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:820px){.langbar{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <div class="brand">Life OS</div>
+    <div><a href="#pricing">Pricing</a> &nbsp;·&nbsp; <a href="#buy">How to buy</a></div>
+  </nav>
+<div class="langbar"><span>语言 / Language</span><a href="index.html">中文</a><a href="en.html" class="on">English</a><a href="notion.html">Notion 版</a></div>
+</div>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">OBSIDIAN PLUGIN · LOCAL-FIRST · NO CLOUD</p>
+  <h1>Turn your life into a system,<br><span class="hl">keep every byte on your own disk.</span></h1>
+  <p class="lead">Goals, time tracking, tasks, habits, notes, journals and reviews — all inside your own Obsidian vault. Core features make zero network requests. No account required.</p>
+  <div class="actions">
+    <a class="btn primary" href="#pricing">See pricing</a>
+    <a class="btn ghost" href="#buy">How to buy</a>
+  </div>
+  <figure class="shot">
+    <img src="https://cdn.jsdelivr.net/gh/Grace7228/lifeos-store@main/lifeos-cover-2026.png" alt="Life OS — local-first system for Obsidian">
+    <figcaption>Life OS — your vault, your rules. See the Chinese page for interface screenshots.</figcaption>
+  </figure>
+</section>
+
+<section class="section" id="why">
+  <h2>Why local-first matters</h2>
+  <div class="grid">
+    <div class="card"><h3>Your files, your disk</h3><p>Everything lives in plain Markdown and JSON inside your vault. No proprietary database, no export trap.</p></div>
+    <div class="card"><h3>Zero telemetry</h3><p>The plugin makes no network calls unless you explicitly turn on syncing or AI. No account, no login, no analytics.</p></div>
+    <div class="card"><h3>Works offline</h3><p>Airplane mode, dead Wi-Fi, five years from now — the whole system still opens, edits and reviews.</p></div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <h2>Pricing</h2>
+  <p class="lead" style="text-align:left;margin:14px 0 0">One-time purchase. Free updates. Prices in USD.</p>
+  <div class="price">
+    <article class="pcard best">
+      <span class="tag">START HERE</span>
+      <h3 style="margin-top:12px">Obsidian Standard</h3>
+      <div class="amount">$19</div>
+      <p style="font-size:13.5px;color:var(--muted)">12 everyday modules: dashboard, schedule, tasks, projects, habits, library, journal, personal finance, travel, assets, life, stats.</p>
+      <ul><li>1 skin + 3 colour themes</li><li>Fully offline</li><li>Free updates</li></ul>
+    </article>
+    <article class="pcard">
+      <span class="tag">FULL</span>
+      <h3 style="margin-top:12px">Obsidian Pro</h3>
+      <div class="amount">$39</div>
+      <p style="font-size:13.5px;color:var(--muted)">16 everyday modules — adds Portfolio, Realms, Investing and Introspection (perspective shifts, relationship review).</p>
+      <ul><li>3 skins + 8 themes</li><li>Notion sync interface</li><li>One remote setup check</li></ul>
+    </article>
+    <article class="pcard">
+      <span class="tag">ADD-ON</span>
+      <h3 style="margin-top:12px">Notion Template</h3>
+      <div class="amount">$9+</div>
+      <p style="font-size:13.5px;color:var(--muted)">The Notion edition of Life OS, three tiers: Lite $9 / Standard $19 / Pro $39.</p>
+      <ul><li>Lite $9 / Standard $19 / Pro $39 standalone</li><li>Pro tier $29 if you own Obsidian Pro</li><li>Sync requires the Pro tier</li><li><a href="notion.html">Full Notion edition details ↗</a></li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="buy">
+  <h2>How to buy</h2>
+  <div class="buy">
+    <h3>Two ways, both instant</h3>
+    <p>After payment you receive the plugin package (a zip) plus the installation guide and privacy whitepaper. Delivery by email within one business day — usually much faster.</p>
+    <div class="payrow">
+      <div class="paybox">
+        <b>Gumroad</b>
+        <span>Automatic email delivery is being set up.<br>
+        Until then, use PayPal or an email invoice below.</span>
+      </div>
+      <div class="paybox">
+        <b>PayPal / Email invoice</b>
+        <span><a href="https://paypal.me/Grace7228/19USD" target="_blank" rel="noopener"><b>Standard · $19</b></a> &nbsp;·&nbsp; <a href="https://paypal.me/Grace7228/39USD" target="_blank" rel="noopener"><b>Pro · $39</b></a><br>
+        After payment, email your receipt to<br>
+        <a href="mailto:Presence.lifeOS@outlook.com">Presence.lifeOS@outlook.com</a> and state the edition.</span>
+      </div>
+    </div>
+    <p style="margin-top:16px">Customers in mainland China: please use the <a href="https://life-os-05121.app.workbuddy.host/?sharecode=Q55JAFZJ7W" target="_blank" rel="noopener">Chinese page with WeChat Pay QR</a> — WeChat Pay QR and direct WeChat support (<a href="https://work.weixin.qq.com/ca/cawcde3aec710217c7" target="_blank" rel="noopener">add us on WeCom</a>) are available there.</p>
+  </div>
+</section>
+
+<section class="section faq">
+  <h2>FAQ</h2>
+  <details open><summary>Do I need Notion?</summary><p>No. Both editions run fully offline. Notion sync is an optional interface available in Pro.</p></details>
+  <details><summary>Do I need an AI subscription?</summary><p>No. Core features call no models. If you want AI reviews, plug in your own key or a local model — bring your own.</p></details>
+  <details><summary>What exactly do I receive?</summary><p>A zip containing the plugin, an installation guide and a privacy whitepaper. Drop it into <code>.obsidian/plugins/</code>, enable it, done.</p></details>
+  <details><summary>Refunds?</summary><p>Because this is a digital file delivered instantly, sales are final. If something does not work, contact us and we will fix it or refund at our discretion.</p></details>
+  <details><summary>Is it open source?</summary><p>No. You receive a licensed copy with free updates. Redistribution or resale is not permitted.</p></details>
+</section>
+</main>
+
+<footer class="wrap">
+  <span>© Life OS · Jiangxi Qinlin Information Consulting Co., Ltd.</span>
+  <span><a href="index.html">中文页面</a> · <a href="notion.html">Notion edition</a></span>
+</footer>
+</body>
+</html>

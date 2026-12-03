@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>活在当下 Life OS｜Notion 版完整介绍</title>
+<meta name="description" content="Notion 版 Life OS 三档：Lite ¥69 / 标准 ¥149 / Pro ¥299。已购 Obsidian Pro 的用户加购 Pro 档 ¥199。">
+<style>
+:root{color-scheme:light dark;--bg:#f6f3ed;--card:#fffdf9;--ink:#211f1b;--muted:#6c665c;--line:#e2dbcf;--accent:#a25326;--accent2:#2e6b62;--soft:#f0e7db;--shadow:0 12px 40px rgba(60,45,25,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--card:#1d1d20;--ink:#f2efe9;--muted:#aaa49b;--line:#37353a;--accent:#e0a06a;--accent2:#79bfae;--soft:#2a2621;--shadow:0 12px 40px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-decoration:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.2vw,48px);line-height:1.25;letter-spacing:-1px}h2{font-size:clamp(24px,2.8vw,34px);line-height:1.35}h3{font-size:18px;line-height:1.5}.wrap{max-width:1080px;margin:auto;padding:0 28px}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;font-size:18px}.navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.navlinks a{color:var(--muted)}.banner{background:var(--soft);color:var(--accent);font-size:13px;text-align:center;padding:9px 20px}.hero{padding:56px 0 40px}.eyebrow{font-size:13px;letter-spacing:1.3px;font-weight:800;color:var(--accent);margin-bottom:12px}.lead{font-size:18px;color:var(--muted);margin-top:18px;max-width:780px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 20px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.ghost{background:var(--card);color:var(--ink)}.section{padding:56px 0;border-top:1px solid var(--line)}.section>p{color:var(--muted);margin-top:12px;max-width:840px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.grid.two{grid-template-columns:repeat(2,1fr)}article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}article h3{margin:8px 0 6px}article p,article li{color:var(--muted);font-size:14px}ul{margin:10px 0 0;padding-left:18px}li{margin:5px 0}.k{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.5px}.tablewrap{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:14px}.table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px;min-width:680px}.table th,.table td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}.table th{background:var(--soft);color:var(--accent);font-size:13px}.table tr:last-child td{border-bottom:0}.note{font-size:13px;color:var(--muted);margin-top:14px}.price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.price .best{border-color:var(--accent);box-shadow:var(--shadow)}.amount{font-size:40px;font-weight:800;color:var(--accent);line-height:1.2;margin:8px 0}.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--accent2);font-weight:700}.faq{margin-top:22px}details{border-bottom:1px solid var(--line);padding:13px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);font-size:14px;margin-top:8px}.cta{text-align:center;padding:68px 0}.footer{border-top:1px solid var(--line);padding:22px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+@media(max-width:820px){.grid,.grid.two,.price{grid-template-columns:1fr}.navlinks{display:none}.hero,.section,.cta{padding:40px 0}}
+
+/* 语言切换条 */
+.langbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:13px;padding:14px 0 0}
+.langbar span{color:var(--muted);margin-right:2px}
+.langbar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-weight:600;transition:all .18s}
+.langbar a:hover{border-color:var(--accent);color:var(--accent)}
+.langbar a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:820px){.langbar{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="langbar"><span>语言 / Language</span><a href="index.html">中文</a><a href="en.html">English</a><a href="notion.html" class="on">Notion 版</a></div><div class="banner">主力产品是 Obsidian 插件 &nbsp;|&nbsp; <a href="index.html">中文首页</a> · <a href="en.html">English</a></div>
+<nav class="nav"><div class="brand">活在当下 · Life OS · Notion 版</div><div class="navlinks"><a href="index.html">← 返回首页</a><a href="#tiers">三档对比</a><a href="#buy">购买</a><a href="#faq">FAQ</a><a href="en.html">English ↗</a></div></nav></div>
+<main>
+<section class="wrap hero">
+  <p class="eyebrow">NOTION 版 · 可单独购买</p>
+  <h1>Notion 版 Life OS：<br>云端那套系统，按需取用。</h1>
+  <p class="lead">目标、关键结果、时光机、任务流、学业、洞见与复盘，在 Notion 里接成一条自动工作流。可以单独买，也可以配合 Obsidian Pro 做双系统同步。本页是 Notion 模板的完整介绍；Obsidian 插件请回首页。</p>
+  <div class="actions"><a class="btn primary" href="#tiers">看三档 ¥69 起</a><a class="btn ghost" href="index.html">Obsidian 插件首页 ↗</a></div>
+</section>
+
+<section class="wrap section" id="tiers">
+  <p class="eyebrow">01 / 三档对比</p>
+  <h2>按需要选一档。</h2>
+  <div class="tablewrap"><table class="table">
+    <tr><th style="width:20%">档位</th><th style="width:14%">单买价</th><th>包含什么</th></tr>
+    <tr><td><b>Lite</b></td><td><b>¥69</b></td><td>时光机（计时 / 时间轴 / 行动标签）· OKR 目标追踪 · 基础仪表盘 · 订阅管理 · Ikigai 意义体系 · 手机录入友好。</td></tr>
+    <tr><td><b>标准</b></td><td><b>¥149</b></td><td>Lite 全部 + 任务流闭环（下一步 / 难点 / 完成度）· B+ 结果闭环 · 痛点与刻意练习 · 口述 memo · 学业系统 · AI 学习加速 · 日周月季年复盘。</td></tr>
+    <tr><td><b>Pro</b></td><td><b>¥299</b></td><td>标准全部 + AI 幕僚长（人设 / 快捷指令 / 反幻觉）· 一念生长 · 天赋探查 · 灵魂 GDP 深度诊断 · 视角切换与思考洞见 · 证券投资 · 内容创作工作台。</td></tr>
+  </table></div>
+  <p class="note">已购 Obsidian Pro 的用户，加购 Notion Pro 档只要 <b>¥199</b>（省 ¥100）。两者同时拥有即为双系统同步。</p>
+</section>
+
+<section class="wrap section" id="buy">
+  <p class="eyebrow">02 / 怎么买</p>
+  <h2>国内扫码，海外邮件。</h2>
+  <div class="grid two">
+    <article><div class="k">国内</div><h3>微信 / 企业微信</h3><p>收款码与客服二维码在国内首页的「扫码购买」区。付款后截图发客服，注明要哪一档，我们发 Notion 复制链接。</p><div class="actions"><a class="btn ghost" href="https://life-os-05121.app.workbuddy.host/?sharecode=Q55JAFZJ7W" target="_blank" rel="noopener">打开国内购买页 ↗</a></div></article>
+    <article><div class="k">海外</div><h3>PayPal / Outlook</h3><p>PayPal 按档付款后，把回执发到邮箱并注明档位；Gumroad 自动发货上架中。</p><div class="actions" style="margin-top:14px"><a class="btn primary" href="https://paypal.me/Grace7228/9USD" target="_blank" rel="noopener">Lite $9</a><a class="btn ghost" href="https://paypal.me/Grace7228/19USD" target="_blank" rel="noopener">标准 $19</a><a class="btn ghost" href="https://paypal.me/Grace7228/39USD" target="_blank" rel="noopener">Pro $39</a></div><p class="note"><a href="mailto:Presence.lifeOS@outlook.com?subject=Life%20OS%20Notion%20Edition">Presence.lifeOS@outlook.com</a></p></article>
+  </div>
+</section>
+
+<section class="wrap section" id="faq">
+  <p class="eyebrow">03 / 常见问题</p>
+  <h2>说清楚边界。</h2>
+  <div class="faq">
+    <details><summary>Notion 版和 Obsidian 版是什么关系？</summary><p>两套独立产品，可以只买一套。Obsidian 版本地优先、核心零请求；Notion 版在云端。Obsidian Pro 开放 Notion 接口，配 Notion Pro 档即可双向同步。</p></details>
+    <details><summary>没有 Notion 账号能用吗？</summary><p>Notion 版需要你自己的 Notion 账号（免费版也能用大部分功能）。若想要完全离线，请用 Obsidian 版。</p></details>
+    <details><summary>边栏 AI 能力要额外付费吗？</summary><p>幕僚长 Agent、上市公司研究等依赖 Notion 边栏 AI，仅 Business 版提供，套餐自带额度，不需再买积分。提示词资产随模板交付；其余功能免费 / 教育版可用。</p></details>
+    <details><summary>买了低档能升级吗？</summary><p>可以，凭专属升级码补差价升级高档。</p></details>
+    <details><summary>和 Obsidian Pro 加购怎么算？</summary><p>已购 Obsidian Pro，加购 Notion Pro 档 ¥199，而不是单买价 ¥299。</p></details>
+  </div>
+</section>
+
+<section class="wrap cta">
+  <p class="eyebrow">从一条记录开始</p><h2>先把系统装上，<br>再让它替你接住下一步。</h2>
+  <div class="actions" style="justify-content:center"><a class="btn primary" href="#tiers">选一档 ¥69 起</a><a class="btn ghost" href="index.html">看 Obsidian 插件 ↗</a></div>
+</section>
+</main>
+<footer class="wrap footer"><span>© 活在当下 Life OS · Jiangxi Qinlin Information Consulting Co., Ltd.</span><span><a href="index.html">中文首页</a> · <a href="en.html">English</a></span></footer>
+</body>
+</html>
