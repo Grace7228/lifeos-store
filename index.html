@@ -3,13 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>活在当下 Life OS｜本地优先 Obsidian 插件</title>
-<meta name="description" content="Life OS is a local-first Obsidian plugin. Goals, time, tasks, habits and reviews stay in your own vault. No account, no cloud, no telemetry.">
+<title>活在当下 Life OS｜Obsidian 本地优先个人操作系统</title>
+<meta name="description" content="活在当下 Life OS 是一款 Obsidian 插件。目标、日程、习惯、典藏馆、财务账本、日记与复盘都留在自己的笔记库里；核心功能零外部请求，AI 能力 BYO Key。">
 <style>
 :root{color-scheme:light dark;--bg:#f6f3ed;--card:#fffdf9;--ink:#211f1b;--muted:#6c665c;--line:#e2dbcf;--accent:#a25326;--accent2:#2e6b62;--soft:#f0e7db;--shadow:0 12px 40px rgba(60,45,25,.08)}
 @media(prefers-color-scheme:dark){:root{--bg:#141416;--card:#1d1d20;--ink:#f2efe9;--muted:#aaa49b;--line:#37353a;--accent:#e0a06a;--accent2:#79bfae;--soft:#2a2621;--shadow:0 12px 40px rgba(0,0,0,.35)}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-decoration:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.4vw,52px);line-height:1.24;letter-spacing:-1px}h2{font-size:clamp(25px,2.8vw,36px);line-height:1.35}h3{font-size:18px;line-height:1.5}.wrap{max-width:1080px;margin:auto;padding:0 28px}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;font-size:18px}.navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.navlinks a{color:var(--muted)}.banner{background:var(--soft);color:var(--accent);font-size:13px;text-align:center;padding:9px 20px}.hero{padding:56px 0 40px}.eyebrow{font-size:13px;letter-spacing:1.3px;font-weight:800;color:var(--accent);margin-bottom:12px}.lead{font-size:18px;color:var(--muted);margin-top:18px;max-width:760px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 20px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.ghost{background:var(--card);color:var(--ink)}.section{padding:56px 0;border-top:1px solid var(--line)}.section>p{color:var(--muted);margin-top:12px;max-width:820px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.grid.two{grid-template-columns:repeat(2,1fr)}article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}article h3{margin:8px 0 6px}article p,article li{color:var(--muted);font-size:14px}ul{margin:10px 0 0;padding-left:18px}li{margin:5px 0}.k{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.5px}.tablewrap{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:14px}.table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px;min-width:720px}.table th,.table td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}.table th{background:var(--soft);color:var(--accent);font-size:13px}.table tr:last-child td{border-bottom:0}.note{font-size:13px;color:var(--muted);margin-top:14px}.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}.steps div{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;color:var(--muted)}.steps div:before{content:counter(s,decimal-leading-zero);display:block;color:var(--accent);font-weight:800;margin-bottom:8px}.price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.price .best{border-color:var(--accent);box-shadow:var(--shadow)}.amount{font-size:40px;font-weight:800;color:var(--accent);line-height:1.2;margin:8px 0}.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--accent2);font-weight:700}.faq{margin-top:22px}details{border-bottom:1px solid var(--line);padding:13px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);font-size:14px;margin-top:8px}.cta{text-align:center;padding:68px 0}.footer{border-top:1px solid var(--line);padding:22px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
-@media(max-width:820px){.grid,.grid.two,.price{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.hero,.section,.cta{padding:40px 0}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-decoration:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,56px);line-height:1.22;letter-spacing:-1.2px}h2{font-size:clamp(26px,3vw,38px);line-height:1.35;letter-spacing:-.5px}h3{font-size:18px;line-height:1.5}.wrap{max-width:1080px;margin:auto;padding:0 28px}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;font-size:19px;letter-spacing:.3px}.navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.navlinks a{color:var(--muted)}.navlinks a:hover{color:var(--accent)}.hero{padding:64px 0 40px}.hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:52px;align-items:center}.eyebrow{font-size:13px;letter-spacing:1.4px;font-weight:800;color:var(--accent);margin-bottom:14px}.lead{font-size:18px;color:var(--muted);margin-top:20px;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{filter:brightness(1.08)}.btn.ghost{background:var(--card);color:var(--ink)}.note{font-size:13px;color:var(--muted);margin-top:14px}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 0}.strip div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;font-weight:700}.strip span{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:2px}.mock{border:1px solid var(--line);background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.mock-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}.mock-bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}.mock-bar i:first-child{background:var(--accent)}.mock-tabs{display:flex;gap:6px;padding:12px 14px 4px;flex-wrap:wrap}.mock-tabs b{font-size:12px;font-weight:700;padding:5px 9px;border-radius:6px;background:var(--soft);color:var(--muted)}.mock-tabs b.on{background:var(--accent);color:#fff}.mock-body{padding:10px 14px 18px}.mock-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.mock-row:last-child{border:0}.mock-tag{margin-left:auto;font-size:11px;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--accent2)}.section{padding:64px 0;border-top:1px solid var(--line)}.section>p{color:var(--muted);max-width:760px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.grid.two{grid-template-columns:repeat(2,1fr)}article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.article-k{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.6px}.article h3{margin:8px 0}.article p{color:var(--muted);font-size:14px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.flow div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}.flow b{display:block;color:var(--accent);font-size:13px;margin-bottom:6px}.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:16px;margin-top:28px}.price article.best{border-color:var(--accent);box-shadow:var(--shadow)}.amount{font-size:40px;font-weight:800;color:var(--accent);line-height:1.2;margin:10px 0}ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14px}li{margin:5px 0}.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--accent2);font-weight:700}.faq{margin-top:26px}details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);font-size:14px;margin-top:10px}.cta{text-align:center;padding:72px 0}.cta h2{margin-bottom:16px}.footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:800px){.hero-grid,.grid,.grid.two,.price{grid-template-columns:1fr}.flow,.strip{grid-template-columns:repeat(2,1fr)}.hero{padding-top:40px}.section,.cta{padding:44px 0}.navlinks{display:none}}
+.skins{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.skin-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.skin-shot{position:relative;aspect-ratio:16/10;background:#eceae4;overflow:hidden}
+.skin-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.skin-shot em{position:absolute;left:10px;bottom:10px;font-style:normal;font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;letter-spacing:.02em}
+.skin-body{padding:14px 16px 16px}
+.skin-body h3{font-size:17px}
+.skin-body p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.skin-body .tag{margin-top:10px}
+@media(max-width:800px){.skins{grid-template-columns:1fr}}
+
+/* —— 0.15.27 视觉质感（用户要求「高级感」；不堆装饰，靠排版与真实截图）—— */
+body{background-image:
+  radial-gradient(900px 420px at 18% -8%, rgba(162,83,38,.07), transparent 62%),
+  radial-gradient(760px 380px at 88% 4%, rgba(46,107,98,.06), transparent 58%);
+  background-repeat:no-repeat}
+h1{font-weight:800;letter-spacing:-1.6px}
+h1 .hl{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--accent);opacity:.7;display:inline-block}
+.shot-frame{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);
+  box-shadow:0 30px 80px rgba(60,45,25,.18),0 3px 10px rgba(60,45,25,.07)}
+.shot-frame img{display:block;width:100%;height:auto}
+.shot-frame figcaption{font-size:12px;color:var(--muted);padding:9px 14px;border-top:1px solid var(--line);letter-spacing:.02em}
+.article,.skin-card,.best{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.article:hover,.skin-card:hover,.best:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
+.btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(162,83,38,.28)}
+.btn.ghost:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+@media(prefers-reduced-motion:reduce){.article:hover,.skin-card:hover,.best:hover,.btn.primary:hover{transform:none}}
+
+/* —— 通栏大图版首屏 —— */
+.hero-wide{padding:56px 0 44px;text-align:center}
+.hero-wide .hero-copy{max-width:860px;margin:0 auto}
+.hero-wide h1{font-size:clamp(36px,5.2vw,64px);line-height:1.16}
+.hero-wide .lead{margin:22px auto 0}
+.hero-wide .actions{justify-content:center}
+.hero-wide .eyebrow{margin-bottom:16px}
+.hero-wide .strip{max-width:920px;margin:32px auto 0}
+.hero-wide .note{margin-top:12px}
+.shot-wide{margin-top:44px;border-radius:18px}
+.shot-wide img{max-height:none}
+@media(max-width:800px){.hero-wide{padding-top:36px}.hero-wide .strip{grid-template-columns:repeat(2,1fr)}}
+
+.ptable-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ptable{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}
+.ptable th{text-align:left;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700;padding:14px 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.ptable td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable tr:last-child td{border-bottom:none}
+.ptable td.num{font-weight:800;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptable tr.sep td{border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.ptable tbody tr:hover{background:color-mix(in srgb,var(--soft) 35%,transparent)}
+@media(max-width:800px){.ptable{font-size:13px;min-width:560px}.ptable th,.ptable td{padding:11px 12px}}
+
+.modcn{color:var(--ink);font-weight:800;letter-spacing:.01em}
+
+.buy{margin-top:34px;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.buy-head h3{font-size:20px}
+.buy-head p{font-size:14px;color:var(--muted);margin-top:8px;max-width:720px}
+.buy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;max-width:640px}
+.buy-card{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.buy-card img{display:block;width:100%;height:auto;background:#fff}
+.buy-card figcaption{display:flex;flex-direction:column;gap:2px;padding:11px 14px;background:var(--card);border-top:1px solid var(--line)}
+.buy-card figcaption b{font-size:14px}
+.buy-card figcaption span{font-size:12px;color:var(--muted)}
+@media(max-width:800px){.buy{padding:18px}.buy-grid{grid-template-columns:1fr;max-width:none}}
 
 /* 语言切换条 */
 .langbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:13px;padding:14px 0 0}
@@ -21,123 +87,209 @@
 </style>
 </head>
 <body>
-<div class="wrap"><div class="langbar"><span>语言 / Language</span><a href="index.html" class="on">中文</a><a href="en.html">English</a><a href="notion.html">Notion 版</a></div><div class="banner">中文 · 本地优先 Obsidian 插件 &nbsp;|&nbsp; <a href="en.html"><b>English</b></a> &nbsp;|&nbsp; <a href="notion.html">Notion 版完整介绍</a></div>
-<nav class="nav"><div class="brand">活在当下 · Life OS</div><div class="navlinks"><a href="#why">本地优先</a><a href="#map">功能地图</a><a href="#deliver">交付清单</a><a href="#price">价格与购买</a><a href="#faq">FAQ</a><a href="en.html">English ↗</a></div></nav></div>
+<div class="wrap">
+  <nav class="nav">
+    <div class="brand">活在当下 · Life OS</div>
+    <div class="navlinks"><a href="#feature">能力</a><a href="#skins">皮肤</a><a href="#flow">怎么用</a><a href="#price">价格</a><a href="#ptable">价目表</a><a href="#faq">常见问题</a><a href="install.html">安装与使用</a><a href="detail.html">完整说明 ↗</a><a href="en.html">EN</a></div>
+  </nav>
+<div class="langbar"><span>语言 / Language</span><a href="index.html" class="on">中文</a><a href="en.html">English</a><a href="detail.html">详细说明</a></div>
+</div>
 <main>
-<section class="wrap hero">
-  <p class="eyebrow">OBSIDIAN 插件 · 单机开箱</p>
-  <h1>完整说明：<br>一个插件，把生活接成系统。</h1>
-  <p class="lead">「活在当下 Life OS」装在 Obsidian 里。所有内容先写本地文件；断网、没有 Notion、没有 AI，一样能看、能改、能复盘。想要云端同步或 AI 能力时，再按需接你自己的账号与 Key。</p>
-  <div class="actions"><a class="btn primary" href="#price">获取通用版 ¥99</a><a class="btn ghost" href="en.html">English / 海外购买 ↗</a></div>
-  <p class="note">版本基于真实使用的个人系统整理，不是从零画的演示模板。</p>
+<section class="wrap hero hero-wide">
+  <div class="hero-copy">
+    <p class="eyebrow">NOTION 化的 OBSIDIAN · 本地优先 · 零请求</p>
+    <h1>把 Notion 那套系统，<br><span class="hl">做成了 Obsidian 插件。</span></h1>
+    <p class="lead">目标、时间、任务、习惯、账本、日记与复盘，整套都装进你自己的 Obsidian。可以纯本地跑，也能和 Notion 双系统同步——云端便利，本地安全。</p>
+    <div class="actions">
+      <a class="btn primary" href="#price">获取通用版 ¥99</a>
+      <a class="btn ghost" href="detail.html">看完整功能说明</a>
+    </div>
+    <p class="note">不是 Notion 模板。是一个装进 Obsidian 的插件，装好就能用。</p>
+    <div class="strip">
+      <div>本地优先<span>文件都在你的 vault</span></div>
+      <div>核心零请求<span>不用先配账号</span></div>
+      <div>BYO Key<span>AI 用你自己的通道</span></div>
+      <div>三条删除护栏<span>确认 · 可恢复 · 先备份</span></div>
+    </div>
+  </div>
+  <figure class="shot-frame shot-wide">
+    <img src="shots/theme-forest.jpg" alt="Life OS 主页与洞察镜界面实拍（森绿主题）">
+    <figcaption>真实界面 · 森绿主题（默认）</figcaption>
+  </figure>
 </section>
 
-<section class="wrap section" id="why">
-  <p class="eyebrow">01 / 为什么是单机</p>
-  <h2>真身在本地，连接是选项。</h2>
-  <p>关键结果、日程、任务、洞见等都有本地数据文件。云端只是镜像：能同步就同步，同步失败不挡你写。</p>
+<section class="wrap section" id="feature">
+  <p class="eyebrow">它替你管什么</p>
+  <h2>一层工作台，十五张表。</h2>
+  <p>首启向导把「生命之花」十五个库一次映射好。你只管往里写，关联、统计、复盘在后台接着做。</p>
   <div class="grid">
-    <article><div class="k">本地真身</div><h3>先落盘，再谈别的</h3><p>关键结果的改动与删除先写本地 JSON；Notion 失败、没 Token、没网，都不影响本地结果。刷新和导入不会把删掉的条目带回来。</p></article>
-    <article><div class="k">可选连接</div><h3>总闸在你手里</h3><p>Notion 同步、WorkBuddy、AI Key 全部自己决定。核心功能零外部请求；AI 默认可接本机 Ollama，云端模型用你自己的 Key。</p></article>
-    <article><div class="k">删除护栏</div><h3>确认 · 可恢复 · 先备份</h3><p>破坏性动作二次确认；Notion 副本走归档可恢复；从备份恢复前自动备份当前状态。批量删除另有数量护栏。</p></article>
+    <article class="article"><div class="article-k">01 / 目标</div><h3>关键结果五视图</h3><p class="p">同一份 OKR 数据，层级树看父子、表格筛逾期、看板推状态、卡片挑今天、日历看截止。命名视图一存即得。</p></article>
+    <article class="article"><div class="article-k">02 / 时间</div><h3>时光机与复盘</h3><p class="p">预计与实际分开记；日、周、月、季、年复盘从本地记录长出来，年报也是本地生成。</p></article>
+    <article class="article"><div class="article-k">03 / 行动</div><h3>任务流与分解任务</h3><p class="p">下一步、难点、完成度按约定格式写；任务笔记可挂到 OKR 上，进度从笔记里算。</p></article>
+    <article class="article"><div class="article-k">04 / 输入</div><h3>闪念四处落位</h3><p class="p">一句话速记、点亮「今天的想法」、升华成洞见、提升为任务——一次提交四处到位。</p></article>
+    <article class="article"><div class="article-k">05 / 表达</div><h3>口播提词幻灯片</h3><p class="p">文档一键转全屏大字提词，按标题和句读自动分页。键盘翻页，不用先导出 PPT。</p></article>
+    <article class="article"><div class="article-k">06 / 资产</div><h3>典藏馆、财务账本、旅行</h3><p class="p">读过的、花掉的、走过的地方各自成库；本地优先，搜索范围有护栏，不扫你的导入资料库。</p></article>
+    <article class="article"><div class="article-k">07 / 安全</div><h3>备份与恢复</h3><p class="p">一键打包插件数据；从备份恢复前会先备份当前状态，只覆盖本地 JSON 与设置，不动笔记。</p></article>
+    <article class="article"><div class="article-k">08 / 气质</div><h3>三套世界观皮肤</h3><p class="p">简洁、斗战胜佛、一蓑烟雨任平生。同一套方法，换一种心境。通用版含「简洁」，其余可单买，Pro 全含。</p></article>
+    <article class="article"><div class="article-k">09 / Pro 专属</div><h3>Notion 双向同步</h3><p class="p">Pro 版才开放 Notion 接口；配合另购的 Notion 模板，把数据同步到云端第二块屏。通用版不联网，纯本地运行。</p></article>
   </div>
 </section>
 
-<section class="wrap section" id="map">
-  <p class="eyebrow">02 / 功能地图</p>
-  <h2>十五个库，各管一件事。</h2>
-  <p>首启向导一次映射好目录。下面按真实使用场景列出，不做功能堆砌。</p>
-  <div class="tablewrap"><table class="table">
-    <tr><th style="width:22%">模块</th><th>它替你做的事</th></tr>
-    <tr><td>🎯 关键结果</td><td>目标 → 项目 → 里程碑 → 任务四层树；层级树 / 表格 / 看板 / 卡片 / 日历五视图；命名视图、筛选、拖拽排序、折叠列、当日新增。</td></tr>
-    <tr><td>⏱ 时光机</td><td>预计与实际开始/结束分开记；时间轴、时长统计、行动标签；口述一句话创建记录。</td></tr>
-    <tr><td>✅ 任务流</td><td>下一步、难点、完成度按约定格式写；推进看板从本地记录算，AI 只做辅助整理。</td></tr>
-    <tr><td>✍️ 闪念与洞见</td><td>一次提交四处落位：速记行、今天的想法、洞见库（自动派生到典藏馆/知行合一）、时光机任务。洞见只写一处。</td></tr>
-    <tr><td>📅 日程</td><td>日 / 周视图、课程与练习安排，和关键结果的日历视图互不干扰。</td></tr>
-    <tr><td>📚 典藏馆与学业</td><td>读书、视频、课程、测验与间隔复习；三套世界观皮肤共用同一套方法。</td></tr>
-    <tr><td>💰 财务账本与投资</td><td>支出、订阅、购买、公司事项与证券记录；本地文件为真身。</td></tr>
-    <tr><td>🧭 旅行与日记</td><td>行程节点、清单、时间线；日记、情绪、年度报告从本地数据生成。</td></tr>
-    <tr><td>🎤 口播提词</td><td>文档一键转全屏幻灯片；按标题和句读分页，大字、深底、键盘翻页。编辑器与文件右键都有入口。</td></tr>
-    <tr><td>🧰 系统</td><td>首启向导、十五库映射、Notion 总闸、备份/恢复、年报、周月季年复盘、口述分诊、手写 OCR。</td></tr>
-  </table></div>
-  <p class="note">模块细节会随持续更新变化；购买后按插件内说明与更新记录为准。</p>
-</section>
 
-<section class="wrap section" id="kr">
-  <p class="eyebrow">03 / 同一份数据，五种看法</p>
-  <h2>关键结果不是一张死表。</h2>
-  <div class="grid two">
-    <article><div class="k">层级树</div><h3>看关系</h3><p>默认视图，目标到任务一层层展开；跨类父项可一键跳转，全折叠/全展开随手切。</p></article>
-    <article><div class="k">表格</div><h3>看全局</h3><p>平铺全部条目，按状态、维度、逾期筛；工具条吸顶，条目多了也不会滑出视野。</p></article>
-    <article><div class="k">看板</div><h3>推状态</h3><p>计划 / 进行中 / 完成三列；拖卡片即改状态，列可折叠，拖进折叠列自动展开。</p></article>
-    <article><div class="k">卡片</div><h3>挑今天</h3><p>大卡片浏览，按维度筛；支持拖动排序，新增入口留在末尾。</p></article>
-    <article><div class="k">日历</div><h3>看截止</h3><p>按截止日排月历，周一为首列，可翻月与回本月；点条目跳回树视图定位。</p></article>
-    <article><div class="k">命名视图</div><h3>存查询</h3><p>全部 / 逾期 / 本周 / 已完成一键切换；手动筛选自动变成自定义视图。</p></article>
+<section class="wrap section" id="skins">
+  <p class="eyebrow">三套世界观</p>
+  <h2>同一套系统，三种心境。</h2>
+  <p>皮肤换的是整套界面文案与配色，数据、文件夹、用法都不变。通用版含「简洁」；另外两套每套 ¥20 加购，Pro 版全部包含。</p>
+  <div class="skins">
+    <article class="skin-card">
+      <div class="skin-shot"><img src="shots/skin-simple.jpg" alt="简洁皮肤界面"><em>界面实拍</em></div>
+      <div class="skin-body"><h3>简洁</h3><p>天青与远山，最清透的一套。日常看不腻，适合长时间对着屏幕。</p><span class="tag">通用版自带</span></div>
+    </article>
+    <article class="skin-card">
+      <div class="skin-shot"><img src="shots/skin-west.jpg" alt="斗战胜佛主题界面"><em>界面实拍</em></div>
+      <div class="skin-body"><h3>斗战胜佛</h3><p>整套界面文案重新命名，配暗红金与云海。把目标当取经，把日常当修行。</p><span class="tag">+¥20 · Pro 含</span></div>
+    </article>
+    <article class="skin-card">
+      <div class="skin-shot"><img src="shots/skin-xiake.jpg" alt="一蓑烟雨主题界面"><em>界面实拍</em></div>
+      <div class="skin-body"><h3>一蓑烟雨任平生</h3><p>整套界面文案重新命名，配水墨与留白。竹杖芒鞋轻胜马，一蓑烟雨任平生。</p><span class="tag">+¥20 · Pro 含</span></div>
+    </article>
   </div>
 </section>
 
-<section class="wrap section" id="deliver">
-  <p class="eyebrow">04 / 你会拿到什么</p>
-  <h2>交付清单</h2>
-  <div class="grid two">
-    <article><div class="k">文件</div><h3>插件本体</h3><ul><li>main.js / styles.css / manifest.json</li><li>《安装说明》</li><li>《隐私白皮书》</li></ul></article>
-    <article><div class="k">能力</div><h3>开箱自带</h3><ul><li>首启向导与十五库映射</li><li>五视图关键结果与口播提词</li><li>备份/恢复、年报与复盘</li><li>1 套皮肤（简洁）+ 3 套主题（森绿 / 羊皮纸 / 天青）</li></ul></article>
+<section class="wrap section" id="flow">
+  <p class="eyebrow">从下载到用起来</p>
+  <h2>四步，不折腾。</h2>
+  <div class="flow">
+    <div><b>01 装插件</b>把插件目录放进 Obsidian 的 plugins 文件夹，启用「活在当下 Life OS」。</div>
+    <div><b>02 首启向导</b>自动建目录、映射十五个库。空白 vault 也能直接开用。</div>
+    <div><b>03 按需连接</b>Notion、WorkBuddy、AI Key 都是可选项，由你自己下载、注册、连接。</div>
+    <div><b>04 开始记录</b>从一条闪念、一条时光机记录、一个目标开始。复杂的事后台接。</div>
   </div>
-  <div class="steps">
-    <div>下载插件包，按说明放进 Obsidian 的 plugins 目录。</div>
-    <div>启用插件，走首启向导建目录与库映射。</div>
-    <div>按需自己下载/注册 WorkBuddy、Notion、模型账号。</div>
-    <div>开始记录；需要人工协助时另购 ¥999 服务。</div>
-  </div>
-  <p class="note">我们不代注册、不代连接、不代持账号。第三方服务费用另计。</p>
+  <p class="note">我们不代配账号、不代连服务。需要有人帮你装好并接通，另有协助安装（早鸟期免费，远程 60 分钟）。</p>
+  <div class="actions"><a class="btn primary" href="install.html">安装与使用指南（这一页就够）</a></div>
+  <p class="note">里面含 WorkBuddy 国内与海外下载入口。不想自己动手，就复制那一段指令给它。</p>
 </section>
 
 <section class="wrap section" id="price">
-  <p class="eyebrow">05 / 价格</p>
+  <p class="eyebrow">价格与交付</p>
   <h2>两个版本，按需要选。</h2>
   <div class="price">
-    <article class="best"><span class="tag">入门 · 推荐</span><h3 style="margin-top:10px">Obsidian 通用版</h3><div class="amount">¥99</div><p>12 个日常模块 + 1 套皮肤（简洁）+ 3 套主题（森绿 / 羊皮纸 / 天青）。本地优先、核心零请求、持续更新。</p><div class="actions"><a class="btn primary" href="mailto:170241080@qq.com?subject=Life%20OS%20%E9%80%9A%E7%94%A8%E7%89%88">邮件获取</a></div></article>
-    <article><span class="tag">全功能</span><h3 style="margin-top:10px">Obsidian Pro 版</h3><div class="amount">¥199</div><p>通用版全部 + 作品集 / 知行合一 / 证券投资 / 觉察 4 个进阶模块；3 套皮肤、8 套主题、开放 Notion 接口，含一次远程接入验收。</p><div class="actions"><a class="btn ghost" href="mailto:170241080@qq.com?subject=Life%20OS%20Pro%20%E7%89%88">邮件获取</a></div></article>
-    <article><span class="tag">可单买</span><h3 style="margin-top:10px">Notion 模板</h3><div class="amount">¥69 起</div><p>Notion 版 Life OS，三档：Lite ¥69 / 标准 ¥149 / Pro ¥299。已购 Obsidian Pro 加购 Pro 档 ¥199。<br><a href="notion.html">看 Notion 版完整介绍 ↗</a></p><div class="actions"><a class="btn ghost" href="mailto:170241080@qq.com?subject=Life%20OS%20Notion%20%E6%A8%A1%E6%9D%BF">邮件咨询</a></div></article>
+    <article class="best">
+      <span class="tag">入门 · 推荐</span>
+      <h3 style="margin-top:12px">Obsidian 通用版</h3>
+      <div class="amount">¥99</div>
+      <p class="p"><b class="modcn">12 个日常模块</b>：主页、日程、任务台、项目、习惯、典藏馆、日志、个人财务、旅行、资产、生活、统计。</p>
+      <ul><li>1 套皮肤（简洁）+ 3 套主题（森绿 / 羊皮纸 / 天青）</li><li>本地优先，核心功能零请求</li><li>一次购买，持续更新</li></ul>
+      <div class="actions"><a class="btn primary" href="#buy">扫码购买 ¥99</a></div>
+    </article>
+    <article class="article">
+      <span class="tag">全功能</span>
+      <h3 style="margin-top:12px">Obsidian Pro 版</h3>
+      <div class="amount">¥199</div>
+      <p class="p"><b class="modcn">16 个日常模块</b>：12 个基础全部 + 作品集、知行合一、证券投资、觉察（视角切换 / 关系体检）。</p>
+      <ul><li>3 套皮肤 + 8 套主题全开</li><li>开放 Notion 接口（需另购模板）</li><li>含一次远程接入验收</li></ul>
+      <div class="actions"><a class="btn ghost" href="#buy">扫码购买 ¥199</a></div>
+    </article>
+    <article class="article">
+      <span class="tag">可单买</span>
+      <h3 style="margin-top:12px">Notion 模板</h3>
+      <div class="amount">¥69 起</div>
+      <p class="p">Notion 版 Life OS，三档可选：Lite ¥69 / 标准 ¥149 / Pro ¥299。只买 Notion 就按单买价。</p>
+      <ul><li>三档完整功能见下方链接</li><li>与 Obsidian Pro 同步需选 Pro 档</li><li>已购 Obsidian Pro，加购 Pro 档仅 ¥199</li></ul>
+      <div class="actions"><a class="btn ghost" href="#buy">扫码购买</a><a class="btn ghost" href="detail.html">看完整介绍 ↗</a></div>
+    </article>
+    <article class="article">
+      <span class="tag">已购 Pro 加购</span>
+      <h3 style="margin-top:12px">双系统升级 · 加购 Notion Pro 版</h3>
+      <div class="amount">¥199</div>
+      <p class="p">已有 Obsidian Pro，再加 199 得 Notion Pro 版，两套系统数据互通。比你单买省 100。</p>
+      <ul><li>仅限已购 Obsidian Pro</li><li>Obsidian ↔ Notion Pro 双向同步</li><li>含对接说明</li></ul>
+      <div class="actions"><a class="btn ghost" href="#buy">扫码加购 ¥199</a></div>
+    </article>
   </div>
   <div class="price" style="grid-template-columns:repeat(2,1fr);margin-top:16px">
-    <article><span class="tag">加购</span><h3 style="margin-top:10px">皮肤单买</h3><div class="amount">¥20<span style="font-size:16px;font-weight:600"> / 套</span></div><p>通用版自带「简洁」；斗战胜佛、一蓑烟雨每套 ¥20，买两套共 ¥139。Pro 已全含。</p></article>
-    <article><span class="tag">可选服务</span><h3 style="margin-top:10px">协助服务</h3><div class="amount">¥999</div><p>协助安装、连接与验收。你的 WorkBuddy / Notion / 模型账号仍由你自己注册和持有。</p></article>
+    <article class="article">
+      <span class="tag">加购</span>
+      <h3 style="margin-top:12px">皮肤单买</h3>
+      <div class="amount">¥20<span style="font-size:16px;font-weight:600"> / 套</span></div>
+      <p class="p">通用版自带「简洁」。想要斗战胜佛或一蓑烟雨，每套加 ¥20；买两套共 ¥139。Pro 版已全含，无需加购。</p>
+    </article>
+    <article class="article">
+      <span class="tag">可选服务</span>
+      <h3 style="margin-top:12px">协助安装</h3>
+      <div class="amount">免费<span style="font-size:16px;font-weight:600"> 早鸟期</span></div>
+      <p class="p">远程帮你装好、接通，再带你走一遍；附一份《安装与使用文档》，以后忘了照着做就行。现在人少，免费做细；用户多了会改为收费，已买的同学不受影响。</p>
+      <ul><li>一次远程，30–60 分钟</li><li>装好、接通、教你用一遍</li><li>账号仍由你自己注册持有，不含第三方订阅费</li></ul>
+    </article>
   </div>
-  <p class="note">通用版与 Pro 版分别发货（安装包已预设版本）。早鸟只加赠，不打折。</p>
-  <div style="margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px 22px">
-    <h3 style="margin:0 0 8px;font-size:17px">海外购买 · Overseas orders</h3>
-    <p style="font-size:14px;color:var(--muted)">PayPal 付款后请把回执发到邮箱，我们按版本发安装包与安装说明；Gumroad 自动发货上架中。</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-      <a class="btn primary" href="https://paypal.me/Grace7228/19USD" target="_blank" rel="noopener">PayPal · 通用版 $19</a>
-      <a class="btn ghost" href="https://paypal.me/Grace7228/39USD" target="_blank" rel="noopener">PayPal · Pro $39</a>
-      <a class="btn ghost" href="mailto:Presence.lifeOS@outlook.com?subject=Life%20OS%20Overseas%20Order">邮件订单 · Outlook</a>
+  <p class="note">通用版与 Pro 版各自独立发货（安装包已预设版本），买 Pro 升级请备注原订单号。早鸟只加赠，不打折。</p>
+
+  <div class="buy" id="buy">
+    <div class="buy-head">
+      <h3>国内购买 · 扫码即可</h3>
+      <p>付款后把截图发给客服，注明要哪个版本（通用版 ¥99 / Pro ¥199 / Notion 单买 ¥69·149·299 / 双系统加购 ¥199）。我们发对应安装包并协助激活。</p>
     </div>
-    <p class="note">币种为美元；国内用户请用<a href="https://life-os-05121.app.workbuddy.host/?sharecode=Q55JAFZJ7W" target="_blank" rel="noopener">国内扫码购买页</a>（人民币）。</p>
+    <div class="buy-grid">
+      <figure class="buy-card">
+        <img src="shots/qr-pay.jpg" alt="企业微信收款码">
+        <figcaption><b>① 扫码支付</b><span>企业微信 · 对外收款</span></figcaption>
+      </figure>
+      <figure class="buy-card">
+        <img src="shots/qr-kefu.jpg" alt="企业微信客服二维码">
+        <figcaption><b>② 加客服发货</b><span>微信扫码 · 咨询与售后</span></figcaption>
+      </figure>
+    </div>
+    <div class="actions" style="justify-content:flex-start;margin-top:16px">
+      <a class="btn primary" href="https://work.weixin.qq.com/ca/cawcde3aec710217c7" target="_blank" rel="noopener">打开企业微信 · 直接加客服</a>
+    </div>
+    <p class="note">扫码不方便？点上面按钮直接跳企业微信加客服。<br>海外用户：<a href="en.html">English / 海外购买说明 ↗</a> · <a href="mailto:Presence.lifeOS@outlook.com">Presence.lifeOS@outlook.com</a></p>
   </div>
 </section>
 
+
+<section class="wrap section" id="ptable">
+  <p class="eyebrow">完整价目</p>
+  <h2>一张表看全。</h2>
+  <div class="ptable-wrap">
+    <table class="ptable">
+      <thead><tr><th>产品</th><th>价格</th><th>包含什么</th></tr></thead>
+      <tbody>
+        <tr><td><b>Obsidian 通用版</b></td><td class="num">¥99</td><td>12 个日常模块 · 简洁皮肤 · 森绿 / 羊皮纸 / 天青 3 套主题 · 纯本地</td></tr>
+        <tr><td><b>Obsidian Pro</b></td><td class="num">¥199</td><td>16 个日常模块 · 3 套皮肤 · 8 套主题 · 开放 Notion 接口 · 含一次远程接入验收</td></tr>
+        <tr class="sep"><td><b>Notion Lite</b></td><td class="num">¥69</td><td>单买价：时光机 · OKR · 仪表盘 · 订阅管理 · 计时</td></tr>
+        <tr><td><b>Notion 标准</b></td><td class="num">¥149</td><td>单买价：Lite 全部 + 任务流 · B+ · 刻意练习 · 口述 · 学业 · AI 学习加速</td></tr>
+        <tr><td><b>Notion Pro</b></td><td class="num">¥299</td><td>单买价：标准全部 + AI 幕僚长 · 一念生长 · 天赋 · 灵魂 GDP · 证券 · 内容创作台。详见 <a href="notion.html">完整介绍 ↗</a></td></tr>
+        <tr><td><b>双系统加购（Obsidian Pro 用户）</b></td><td class="num">¥199</td><td>已购 Obsidian Pro，加购 <b>Notion Pro 版</b>只需 ¥199（单买 ¥299，省 ¥100）</td></tr>
+        <tr class="sep"><td><b>皮肤加购</b></td><td class="num">¥20 / 套</td><td>斗战胜佛、一蓑烟雨任平生。Pro 与 Notion Pro 已含，无需另买</td></tr>
+        <tr><td><b>协助安装</b></td><td class="num">免费</td><td>早鸟期免费 · 远程 60 分钟 · 装好接通教一遍，附《安装与使用文档》。用户多了改收费</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Notion 单买分三档（¥69 / ¥149 / ¥299）；已购 Obsidian Pro 的用户加购 Pro 档只要 ¥199。两者同时拥有即为双系统同步。早鸟只加赠，不打折。</p>
+</section>
+
 <section class="wrap section" id="faq">
-  <p class="eyebrow">06 / 边界与常见问题</p>
-  <h2>说清楚，比说好听重要。</h2>
+  <p class="eyebrow">买之前先说清楚</p>
+  <h2>常见问题</h2>
   <div class="faq">
-    <details><summary>通用版和 Pro 版差在哪？</summary><p>差 4 个进阶模块：作品集、知行合一、证券投资、觉察（视角切换 / 关系体检）。另外 Pro 开放 Notion 接口、含全部 3 套皮肤和 8 套主题、附一次远程接入验收。通用版是 12 个日常模块、1 套皮肤、3 套主题（森绿 / 羊皮纸 / 天青）、纯本地不联网。</p></details>
-    <details><summary>这不是 Notion 模板了吗？</summary><p>不是。主力产品是 Obsidian 插件。Notion 模板是「加购」，且只有 Pro 版有权限买——它提供云端那套库，让 Pro 的同步接口有东西可连。</p></details>
-    <details><summary>没有 Notion / 没有网络还能用吗？</summary><p>能。两个版本都能离线打开、新建、修改。通用版根本没有 Notion 接口；Pro 版不买模板时也等同单机。</p></details>
-    <details><summary>Notion 可以单独买吗？</summary><p>可以。三档单买：Lite ¥69 / 标准 ¥149 / Pro ¥299。已购 Obsidian Pro 加购 Pro 档 ¥199。</p></details>
-    <details><summary>AI 要另外付费吗？</summary><p>核心功能不用 AI。要 AI 能力时可以用本机 Ollama；用云端模型就填你自己的 Key，费用按服务商规则计。</p></details>
-    <details><summary>WorkBuddy 谁负责装？</summary><p>你自己下载、注册、连接。我们只给插件、Skill 与配置说明；需要协助另购 ¥999 服务。</p></details>
-    <details><summary>会不会自动改我的其他笔记？</summary><p>不会。系统有明确的写入范围；全局搜索只读自己的四个目录，不扫导入资料库，也不拼 HTML 执行内容。</p></details>
-    <details><summary>删掉的内容还能找回吗？</summary><p>破坏性动作先确认；Notion 副本走归档可恢复；恢复备份前会先备份当前状态。关键结果在本地留墓碑，刷新或重新导入不会复活。</p></details>
-    <details><summary>手机能用吗？</summary><p>插件未声明桌面专用，Obsidian 移动端可加载。复杂视图在手机上体验有限，建议先在大屏上建立结构。</p></details>
+    <details><summary>通用版和 Pro 版差在哪？</summary><p>差 4 个进阶模块：作品集、知行合一、证券投资、觉察（视角切换 / 关系体检）。另外 Pro 开放 Notion 接口、含全部 3 套皮肤和 8 套主题。通用版是 12 个日常模块、1 套皮肤、3 套主题（森绿 / 羊皮纸 / 天青）、纯本地不联网。</p></details>
+    <details><summary>必须有 Notion 才能用吗？</summary><p>不需要。两个版本都能在没有网络、没有 Notion 的情况下完整使用。通用版完全没有 Notion 接口；Pro 版才有接口，且要配合另购的 Notion 模板才跑得起来。</p></details>
+    <details><summary>Notion 可以单独买吗？</summary><p>可以。不买 Obsidian 也能单买 Notion，三档：Lite ¥69 / 标准 ¥149 / Pro ¥299。已购 Obsidian Pro 的用户加购 Pro 档只要 ¥199。要做双系统同步，选 Pro 档。</p></details>
+    <details><summary>买通用版后想加皮肤怎么办？</summary><p>每套 ¥20，直接邮件备注加购。例如加「斗战胜佛」就是 ¥99 + ¥20 = ¥119。Pro 版已含全部皮肤，不用再加。</p></details>
+    <details><summary>必须装本地大模型或买 API 吗？</summary><p>不必须。核心功能不调用任何模型。AI 复盘、口述分诊等能力默认可接本机 Ollama；要用云端模型就填你自己的 Key（BYO Key）。</p></details>
+    <details><summary>WorkBuddy 是必须的吗？</summary><p>不是。Life OS 独立运行。只有需要外部 Agent 工作流时才连接 WorkBuddy——由你自己下载、注册并连接，我们不代配。</p></details>
+    <details><summary>数据会上传吗？</summary><p>核心功能零外部请求，文件都在你自己的 vault。只有你主动开启同步或 AI 功能时，数据才去你指定的服务。</p></details>
+    <details><summary>换电脑怎么迁？</summary><p>带上插件目录和 Life OS 文件夹即可。插件内还有备份/恢复：恢复前自动再备份当前状态，且只覆盖插件数据与设置，不动笔记。</p></details>
+    <details><summary>删错了怎么办？</summary><p>破坏性动作先二次确认；Notion 副本走归档可恢复；从备份恢复前会先保存当前状态。批量删除还有数量护栏。</p></details>
   </div>
 </section>
 
 <section class="wrap cta">
-  <p class="eyebrow">准备好开始</p><h2>装上插件，从今天的一条记录开始。</h2>
-  <div class="actions" style="justify-content:center"><a class="btn primary" href="#price">获取通用版 ¥99</a><a class="btn ghost" href="en.html">English 英文页 ↗</a></div>
+  <p class="eyebrow">从今天的一条记录开始</p>
+  <h2>把时间花在当下，<br>把系统交给 Life OS。</h2>
+  <div class="actions" style="justify-content:center"><a class="btn primary" href="#buy">获取通用版 ¥99</a><a class="btn ghost" href="detail.html">完整说明 ↗</a></div>
 </section>
 </main>
-<footer class="wrap footer"><span>© 活在当下 Life OS · Jiangxi Qinlin Information Consulting Co., Ltd.</span><span><a href="en.html">English</a> · <a href="notion.html">Notion 版</a></span></footer>
+<footer class="wrap footer"><span>© 活在当下 Life OS · 江西亲临信息咨询有限公司</span><span><a href="detail.html">产品详细说明</a></span></footer>
 </body>
 </html>

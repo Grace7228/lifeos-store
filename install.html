@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安装与使用指南｜活在当下 Life OS</title>
+<meta name="description" content="把这段指令交给 WorkBuddy，它会帮你把 Life OS 插件装好。含 WorkBuddy 国内与海外下载入口。">
+<style>
+:root{color-scheme:light dark;--bg:#f6f3ed;--card:#fffdf9;--ink:#211f1b;--muted:#6c665c;--line:#e2dbcf;--accent:#a25326;--accent2:#2e6b62;--soft:#f0e7db;--shadow:0 12px 40px rgba(60,45,25,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--card:#1d1d20;--ink:#f2efe9;--muted:#aaa49b;--line:#37353a;--accent:#e0a06a;--accent2:#79bfae;--soft:#2a2621;--shadow:0 12px 40px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:auto;padding:0 28px}
+.langbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:13px;padding:14px 0 0}
+.langbar span{color:var(--muted);margin-right:2px}
+.langbar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-weight:600;transition:all .18s;text-decoration:none}
+.langbar a:hover{border-color:var(--accent);color:var(--accent)}
+.docnav{display:flex;gap:10px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
+.docnav a{color:var(--muted);font-weight:600}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.3;letter-spacing:-.5px;margin:36px 0 10px}
+h2{font-size:clamp(21px,2.6vw,27px);line-height:1.4;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:30px 0 10px;color:var(--accent)}
+h4{font-size:16px;margin:20px 0 8px;font-weight:800}
+p,li{color:var(--ink)}
+blockquote{margin:16px 0;padding:14px 18px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;color:var(--muted);font-size:15px}
+blockquote p{margin:0;color:var(--muted)}
+code{background:var(--soft);padding:2px 6px;border-radius:5px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;box-shadow:var(--shadow);margin:18px 0}
+pre code{background:none;padding:0;font-size:13.5px;line-height:1.75;white-space:pre-wrap;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--accent);font-size:13px}
+tr:last-child td{border-bottom:0}
+ul,ol{padding-left:22px}li{margin:6px 0}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+strong{font-weight:800}
+.dlbox{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.dlbox a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);text-decoration:none;transition:transform .18s,border-color .18s}
+.dlbox a:hover{transform:translateY(-2px);border-color:var(--accent);text-decoration:none}
+.dlbox b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.dlbox span{font-size:13px;color:var(--muted)}
+.dlbox .primary{border-color:var(--accent)}
+.dlbox .primary b{color:var(--accent)}
+.footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0 44px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:820px){.langbar{justify-content:center}.dlbox{grid-template-columns:1fr}h2{margin-top:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langbar"><span>语言 / Language</span><a href="index.html">中文</a><a href="en.html">English</a><a href="detail.html">详细说明</a><a href="notion.html">Notion 版</a></div>
+<div class="docnav"><a href="index.html">← 返回首页</a><a href="#install">一、怎么装</a><a href="#use">二、怎么用</a><a href="#faq-all">三、常见问题</a></div>
+<h1>安装与使用指南</h1>
+<blockquote><p><strong>这一页就够了。</strong> 装的时候看第一部分，装好之后看第二部分。不用再找别的文档。</p></blockquote>
+<p><strong>目录</strong>：<a href="#install">一、怎么装</a> &nbsp;·&nbsp; <a href="#use">二、怎么用</a> &nbsp;·&nbsp; <a href="#faq-all">三、常见问题</a></p>
+<hr><div class="dlbox">
+  <a class="primary" href="https://www.workbuddy.cn/download" target="_blank" rel="noopener"><b>下载 WorkBuddy（国内）</b><span>www.workbuddy.cn · 中文版，微信登录</span></a>
+  <a href="https://www.workbuddy.ai/download" target="_blank" rel="noopener"><b>Download WorkBuddy (Overseas)</b><span>www.workbuddy.ai · English, no sign-in to download</span></a>
+</div>
+
+<h2 id="install">一、怎么装</h2>
+<h3>装之前，先确认三件事</h3>
+<ol><li><strong>你电脑上装了 Obsidian 吗？</strong></li></ol>
+<p>没有的话，先去 https://obsidian.md 下载安装（免费）。装完打开，随便建一个「库」（vault）——就是一个存笔记的文件夹，名字随意，比如 <code>我的笔记</code>。</p>
+<ol><li><strong>你拿到的是哪个版本？</strong></li></ol>
+<ul><li>文件名带「通用版」→ 通用版（12 个日常模块，纯本地）</li><li>文件名带「Pro版」→ Pro 版（16 个模块，可接 Notion）</li></ul>
+<p>两个版本的安装步骤完全一样，只是功能多少不同。</p>
+<ol><li><strong>先别急着导入你的旧笔记。</strong></li></ol>
+<p>建议先在一个空的新库里把插件跑通，确认能用了，再决定要不要搬到主库。</p>
+<hr>
+
+<h3>然后二选一</h3>
+<p>下面两种方式任选其一，效果一样。</p>
+<blockquote><p>装起来不复杂，也不用你懂技术。 你先装一个 WorkBuddy（免费），然后把下面那段话复制给它，它会帮你把文件放好。 最后你只要在 Obsidian 里点两下开关就行。</p></blockquote>
+<hr>
+<h3>方式 A：交给 WorkBuddy 自动装（推荐）</h3>
+<h4>先把这三样备齐</h4>
+<table><thead><tr><th>需要什么</th><th>怎么弄</th></tr></thead><tbody><tr><td>① Obsidian</td><td>没装的话去 https://obsidian.md 下载安装（免费），建一个库（就是一个文件夹）</td></tr><tr><td>② WorkBuddy</td><td>去 https://www.workbuddy.cn 下载安装，登录（免费）</td></tr><tr><td>③ Life OS 插件包</td><td>客服会发你一个 zip 文件，存到「下载」文件夹就行</td></tr></tbody></table>
+<blockquote><p>三样都有了再往下走。缺哪样，先把哪样装好。</p></blockquote>
+<hr>
+<h4>把这段话复制给 WorkBuddy</h4>
+<p>打开 WorkBuddy，新建对话，<strong>把下面整段（从「请帮我」到结尾）复制粘贴进去</strong>：</p>
+<hr>
+<pre><code>
+请帮我安装一个 Obsidian 插件，叫 Life OS。按下面步骤做，每做完一步告诉我结果：
+
+1. 先找到我的 Obsidian 库在哪（就是存笔记的那个文件夹，里面有隐藏文件夹 .obsidian）。
+   通常在「文稿 / Documents」下。如果不确定，请把你找到的候选路径列出来让我选，不要自己猜。
+   如果我没有库，请帮我新建一个文件夹，并在里面建一个空的 .obsidian 文件夹。
+
+2. 找我的插件包：在「下载 / Downloads」文件夹里，文件名包含 life-os 的 zip。
+   如果没有，请告诉我，我会重新发给你。
+
+3. 把 zip 解压到一个临时文件夹，把解压出来的文件夹改名为 life-os（全小写，中间是短横线）。
+   确认里面至少有 main.js、manifest.json、styles.css 这三个文件。
+
+4. 把整个 life-os 文件夹复制到：
+   &lt;我的库路径&gt;/.obsidian/plugins/life-os
+   如果 plugins 文件夹不存在，就新建。
+
+5. 处理 &lt;我的库路径&gt;/.obsidian/community-plugins.json（这个文件记录「哪些插件是开着的」）：
+   - 如果文件不存在，新建，内容写 [&quot;life-os&quot;]
+   - 如果已存在，先备份一份 community-plugins.json.bak，
+     然后把 &quot;life-os&quot; 加进列表里，**原来其他插件的 id 一个都不能删**
+   - 改完把文件内容发给我看
+
+6. 不要尝试通过改配置文件去关闭 Obsidian 的「受限模式」——那个开关存在应用内部，改文件没用。
+   直接告诉我：「文件都放好了，你去 Obsidian 里把受限模式关一下」。
+
+7. 全部做完后，告诉我三件事：
+   - 插件装到了哪个完整路径
+   - community-plugins.json 现在的内容
+   - 我接下来要手动点哪几个地方（要具体到菜单名字）
+</code></pre>
+<hr>
+<h4>装完你手动点两下</h4>
+<p>WorkBuddy 把文件放好之后，你打开 Obsidian：</p>
+<ol><li><strong>设置</strong>（左下角齿轮）→ <strong>第三方插件 / 社区插件</strong></li><li>如果看到「受限模式 / Restricted mode」是开着的，点 <strong>关闭 / Turn on community plugins</strong></li><li>点一下 <strong>刷新</strong>（那个转圈的图标）</li><li>列表里找到 <strong>活在当下 Life OS</strong>，把开关打开</li></ol>
+<p>打开后，左侧会多一个图标，点进去就是第一次向导：<strong>选皮肤 → 选纯单机</strong>。</p>
+<hr>
+<h4>为什么最后一步不能全自动</h4>
+<p>说清楚，免得你觉得麻烦：</p>
+<p><strong>Obsidian 的「受限模式」开关，存在应用内部，不在你能看到的那个 <code>.obsidian</code> 文件夹里。</strong> 我实测查过：<code>app.json</code> 里根本没有 <code>safeMode</code> 这一项，写进去也没用。这是 Obsidian 故意的设计，防止外部程序偷偷给你装插件。</p>
+<p>所以外部工具（包括 WorkBuddy）能做到的是：</p>
+<p>✅ 把插件文件放到正确位置 ✅ 把 <code>community-plugins.json</code> 里的启用清单写好 ❌ 关不掉那个开关（只能你手点）</p>
+<p>好在<strong>这步只要点两下</strong>：设置 → 第三方插件 → 关闭受限模式 → 刷新。点完以后就再也不用碰了。</p>
+<hr>
+
+<hr>
+<h3>方式 B：自己手动装（5 步）</h3>
+<h4>第 1 步：解压</h4>
+<p>把收到的 zip 解压。解压后你会看到一个文件夹，名字类似：</p>
+<pre><code>
+life-os-0.15.28-通用版
+</code></pre>
+<h4>第 2 步：改名（⚠️ 最容易错的一步）</h4>
+<p><strong>把这个文件夹改名为 <code>life-os</code></strong>（全小写，中间一个短横线，不要有空格）。</p>
+<blockquote><p>为什么要改名：Obsidian 靠文件夹名识别插件。名字不对，插件装上去也不会出现。 这一步 90% 的「装完看不到」都是这里错了。</p></blockquote>
+<p>改完以后，文件夹里的内容应该是这样（5～6 个文件平铺）：</p>
+<pre><code>
+life-os/
+├── main.js          ← 核心程序
+├── styles.css       ← 样式
+├── manifest.json    ← 身份文件
+├── data.json        ← 版本标识（通用版/Pro版靠它区分）
+├── README-安装.md
+└── 隐私白皮书.md
+</code></pre>
+<h4>第 3 步：放进插件目录</h4>
+<ol><li>打开你的 Obsidian 库文件夹（就是那个存笔记的文件夹）。</li><li>里面应该有一个隐藏文件夹叫 <code>.obsidian</code>。</li></ol>
+<ul><li><strong>macOS</strong>：在访达里按 <code>Command + Shift + .</code>（句号）就能看到隐藏文件。</li><li><strong>Windows</strong>：文件资源管理器 → 查看 → 勾选「隐藏的项目」。</li></ul>
+<ol><li>进入 <code>.obsidian</code> → 找 <code>plugins</code> 文件夹。</li></ol>
+<ul><li><strong>没有 <code>plugins</code> 文件夹就自己新建一个</strong>，名字必须是小写 <code>plugins</code>。</li></ul>
+<ol><li>把刚才改名好的 <code>life-os</code> 整个文件夹，<strong>拖进 <code>plugins</code> 里</strong>。</li></ol>
+<p>最终路径长这样：</p>
+<pre><code>
+你的库/.obsidian/plugins/life-os/main.js
+</code></pre>
+<h4>第 4 步：在 Obsidian 里启用</h4>
+<ol><li>回到 Obsidian，打开 <strong>设置</strong>（左下角齿轮，或 <code>Command + ,</code>）。</li><li>左侧找到 <strong>第三方插件 / Community plugins</strong>。</li><li>如果提示「安全模式」，点 <strong>关闭安全模式 / Turn off Safe mode</strong>。</li><li>点 <strong>刷新 / Reload</strong> 那个转圈图标（不点可能看不到新插件）。</li><li>在列表里找到 <strong>活在当下 Life OS</strong>，把右边的开关打开。</li></ol>
+<h4>第 5 步：跑首启向导</h4>
+<p>启用后，左侧边栏会出现一个 Life OS 图标，点它。</p>
+<p>第一次打开会自动弹向导，只问两件事：</p>
+<ol><li><strong>选皮肤</strong>：森绿 / 羊皮纸 / 天青（随时能改，随便选）</li><li><strong>选模式</strong>：选「<strong>纯单机</strong>」</li></ol>
+<blockquote><p>通用版<strong>没有</strong>「连接 Notion」这个选项，这是正常的——通用版本身就没有 Notion 功能，不是没装好。</p></blockquote>
+<p>点完，插件会自动建好 <code>Life OS/</code> 目录和十五个库的空架子。<strong>看到一堆空页面是正常的，记一条就有了。</strong></p>
+<hr>
+
+<hr>
+<h2 id="use">二、怎么用</h2>
+<p>装好之后从这里开始。</p>
+
+<blockquote><p>版本：v0.15.28 · 适用于「通用版」与「Pro 版」 这份文档写给第一次接触 Obsidian 的人。照着做，10 分钟能装完。 装的过程中卡住，随时发消息来问，不用自己硬扛。</p></blockquote>
+<hr><h3>装上以后，先干这一件事</h3>
+<p>别急着研究所有功能。<strong>先记一条，把闭环跑通：</strong></p>
+<p>打开 <strong>闪念</strong> 页，在输入框写一句话（比如「今天开始用 Life OS」），点 <strong>记下</strong>。</p>
+<p>然后去这几个地方看看，同一条记录会出现在不同位置：</p>
+<ul><li><strong>闪念</strong>：速记那一行</li><li><strong>时光机</strong>：多了一条记录</li><li><strong>首页</strong>：今天的概览里能看到</li></ul>
+<p>这一步的目的，是让你确认「数据真的写进去了」。确认完，你就知道后面怎么用了。</p>
+<hr>
+<h3>通用版有哪 12 个模块</h3>
+<p>打开插件后，左边或首页能看到这些入口：</p>
+<table><thead><tr><th>模块</th><th>它帮你做什么</th></tr></thead><tbody><tr><td>🏠 主页</td><td>今天概览：待办、日程、习惯、闪念一屏看完</td></tr><tr><td>📅 日程</td><td>日 / 周视图，安排事情</td></tr><tr><td>✅ 习惯</td><td>每日打卡，连续天数统计</td></tr><tr><td>🎯 关键结果</td><td>目标 → 项目 → 任务，五种视图看同一份数据</td></tr><tr><td>⏱ 时光机</td><td>记录你实际花了多少时间，预计 vs 实际</td></tr><tr><td>📋 任务流</td><td>任务的下一步、难点、完成度</td></tr><tr><td>📚 典藏馆</td><td>读书、影视、课程，带评分和笔记</td></tr><tr><td>💰 账房</td><td>记账、订阅、购物决策</td></tr><tr><td>💼 资产</td><td>账户、净值盘点</td></tr><tr><td>🧭 旅行</td><td>行程、清单、时间线</td></tr><tr><td>📖 日记</td><td>每天一篇，带情绪记录</td></tr><tr><td>✨ 洞见</td><td>闪念升华成洞见，四格分类</td></tr></tbody></table>
+<blockquote><p>Pro 版额外多 4 个：作品集、知行合一、证券投资、觉察。</p></blockquote>
+<hr>
+<h3>日常怎么用</h3>
+<h3>换皮肤 / 换主题</h3>
+<p>设置 → Life OS → 外观。通用版有 1 套皮肤（简洁）+ 3 套主题（森绿 / 羊皮纸 / 天青）。</p>
+<h3>备份（建议每周一次）</h3>
+<p>按 <code>Command + P</code>（Windows 是 <code>Ctrl + P</code>）打开命令面板，搜「<strong>备份：打包插件状态</strong>」。</p>
+<p>它会把插件的设置和关键数据打包到 <code>Life OS/_系统/备份/</code>。<strong>注意：只备份插件状态，不备份你的笔记正文</strong>——笔记本身就在你的库里，不需要额外备份。</p>
+<h3>恢复</h3>
+<p>命令面板搜「<strong>备份：从备份恢复</strong>」。恢复前它会自动把当前状态再备份一份，所以点错了也能退回来。</p>
+<h3>生成年度报告</h3>
+<p>命令面板搜「<strong>报告：生成年度报告</strong>」，会生成 <code>Life OS/报告/我的2026.html</code>，双击用浏览器打开。</p>
+<h3>数据到底存在哪</h3>
+<p>全部在你的库里：</p>
+<pre><code>
+你的库/Life OS/
+├── 闪念/
+├── 日记/
+├── 习惯/
+├── 个人财务/
+├── 典藏馆/
+└── _系统/     ← 插件自己的配置和缓存
+</code></pre>
+<p><strong>都是普通的 Markdown 和 JSON 文件</strong>，用任何文本编辑器都能打开看。插件卸载了，这些文件还在。</p>
+<hr>
+<h3>使用中的问题</h3>
+<p><strong>Q：装完在插件列表里找不到 Life OS？</strong> 先检查两件事：① 文件夹是不是叫 <code>life-os</code>（不是 <code>life-os-0.15.28-通用版</code>）；② 点没点「刷新」那个转圈图标。这两条占九成。</p>
+<p><strong>Q：打开了但页面全是空的？</strong> 正常。插件刚装好没有数据，记一条就有了。</p>
+<p><strong>Q：设置里找不到「Notion 同步」？</strong> 通用版本来就没有。要 Notion 功能请用 Pro 版，并另购 Notion 模板。</p>
+<p><strong>Q：会不会改我的其他笔记？</strong> 不会。插件只写 <code>Life OS/</code> 这一个目录，不碰你原有的笔记。</p>
+<p><strong>Q：想卸载怎么办？</strong> 删掉 <code>.obsidian/plugins/life-os</code> 这个文件夹就行。你的数据在 <code>Life OS/</code> 里，不会被删。</p>
+<p><strong>Q：能装在手机上吗？</strong> 可以装，但复杂视图（看板、五视图）在手机上体验有限。建议先在大屏电脑上把结构搭好。</p>
+<p><strong>Q：买了通用版，想升级 Pro 怎么办？</strong> 补差价升级，联系客服说明即可。</p>
+<hr>
+<h3>协助安装（可选）</h3>
+<p>如果看到这里还是觉得麻烦，可以让我们远程帮你装。</p>
+<p><strong>怎么进行</strong>：约一个时间，用微信视频或腾讯会议，你共享屏幕，我们在旁边一步步告诉你点哪里。<strong>全程你自己动手，我们不碰你电脑、不碰你账号。</strong></p>
+<p><strong>大概要多久</strong>：30～60 分钟，一次搞定。</p>
+<p><strong>会帮你做什么</strong>：</p>
+<ol><li>装好插件并确认能正常打开</li><li>走完首启向导，建好目录和库映射</li><li>带你记第一条记录，确认闭环通了</li><li>发你一份这份文档，以后忘了照着做</li></ol>
+<p><strong>现在多少钱</strong>：早鸟期<strong>免费</strong>。人还不多，服务做细一点。以后用户多了会改为按次收费，已买的同学不受影响。</p>
+<p><strong>预约方式</strong>：邮件 170241080@qq.com，或微信联系客服。</p>
+<hr>
+<h3>还有问题？</h3>
+<ul><li>邮件：170241080@qq.com</li><li>海外：Presence.lifeOS@outlook.com</li><li>售后范围：安装、使用问题免费答疑；不代注册账号、不代持密码、不代付第三方订阅费。</li></ul>
+<hr>
+<p><em>文档版本 v1.1（合并版）· 2026-12-03</em></p>
+
+<hr>
+<h2 id="faq-all">三、常见问题</h2>
+<h3>装的时候卡住</h3>
+
+<p><strong>Q：WorkBuddy 找不到我的库怎么办？</strong> 告诉它库的完整路径。不知道路径的话：打开 Obsidian → 左下角显示库名 → 右键 → 「在访达中显示」（Mac）或「在资源管理器中显示」（Windows）。</p>
+<p><strong>Q：装完在插件列表里看不到？</strong> 八成是文件夹名不对。让 WorkBuddy 检查：文件夹必须叫 <code>life-os</code>，不能是 <code>life-os-0.15.28-通用版</code>。</p>
+<p><strong>Q：WorkBuddy 说没有权限？</strong> 把 WorkBuddy 的文件夹访问权限打开（macOS：系统设置 → 隐私与安全性 → 完全磁盘访问权限 → 勾上 WorkBuddy），然后重来一次。</p>
+<p><strong>Q：不想用 WorkBuddy，能不能自己装？</strong> 可以，往上翻看「方式 B：自己手动装」，步骤一样，只是自己动手。</p>
+
+<hr>
+<h2>给客服（你）用的备注</h2>
+<p><strong>发货时只发两样：</strong></p>
+<ol><li>插件 zip（通用版或 Pro 版，按客户买的发）</li><li>这一页的链接</li></ol>
+<p>客户问怎么装、怎么用，都让他看这一页。不用再发别的文件。</p>
+<p><strong>客户还是搞不定怎么办：</strong> 先让他把 WorkBuddy 的截图发来，看卡在哪一步。真正卡死（比如系统权限、杀毒软件拦截）才需要你远程——这种情况应该很少。</p>
+<p><strong>一个关键判断：</strong> 如果客户连 Obsidian 都没装、WorkBuddy 也没装，那他要装的其实是三样东西，这时候远程一次可能更省双方时间。别硬推自助。</p>
+<hr>
+<p>*文档版本 v1.0 · 2026-12-03*</p>
+<footer class="footer"><span>© 活在当下 Life OS · 江西亲临信息咨询有限公司</span><span><a href="index.html">返回首页</a></span></footer>
+</div>
+</body>
+</html>
