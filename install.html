@@ -57,7 +57,13 @@ strong{font-weight:800}
   <a href="https://www.workbuddy.ai/download" target="_blank" rel="noopener"><b>Download WorkBuddy (Overseas)</b><span>www.workbuddy.ai · English, no sign-in to download</span></a>
 </div>
 
+<blockquote><p><strong>关于内置示例：</strong> 还没有数据的页面会自动显示两条标着「示例：」的卡片，只是让你看看长什么样，不会写进你的笔记，也不会同步到 Notion。出现真实记录后自动消失；不想看就点右上角「隐藏示例」。</p></blockquote>
 <h2 id="install">一、怎么装</h2>
+<h3>你到底需要准备什么（一清单说清）</h3>
+<p><strong>只需两样：Obsidian 本体 + 我发给你的插件包。</strong>别的都不用装。</p>
+<table><thead><tr><th>类别</th><th>名称</th><th>要不要装</th><th>说明</th></tr></thead><tbody><tr><td>必需</td><td><strong>Obsidian 本体</strong></td><td>✅ 必须</td><td>免费软件，Life OS 的运行容器；<strong>它本身就是 Markdown 编辑器</strong>，打开笔记就能打字改字</td></tr><tr><td>必需</td><td><strong>Life OS 插件包</strong>（我发的 zip）</td><td>✅ 必须</td><td>这套系统本身，解压后放进 Obsidian</td></tr><tr><td>不需要</td><td>编辑插件 / Dataview / Templater / 日历等任何第三方插件</td><td>❌ 不用装</td><td>Life OS <strong>零依赖</strong>，输入框和按钮全是插件自己画的；Obsidian 自带编辑能力，装了别的反而可能冲突</td></tr><tr><td>不需要</td><td>自己建文件夹 / 注册账号 / 连服务器</td><td>❌ 不用</td><td>记第一条时插件自动建目录；通用版不含 Notion 接口，在线地图 / 封面 / 云端 AI 等功能需联网</td></tr><tr><td>可选</td><td>Ollama（本机 AI）</td><td>⭕ 可选</td><td>只给「AI 复盘 / 手写识别」用；不装，日常功能照常用</td></tr><tr><td>可选</td><td>WorkBuddy</td><td>⭕ 可选</td><td>让它帮你自动安装；不想装就照下面手动 5 步，一样简单</td></tr></tbody></table>
+<blockquote><p>一句话：<strong>装 Obsidian + 放进插件包就能用</strong>，像网页 App 一样点按钮、填表单，不用学 Obsidian 的任何语法，也不用自己建文件夹。唯一要你手动点两下的是「关闭受限模式」——这是 Obsidian 故意的安全设计，任何工具都替不了。</p></blockquote>
+<hr>
 <h3>装之前，先确认三件事</h3>
 <ol><li><strong>你电脑上装了 Obsidian 吗？</strong></li></ol>
 <p>没有的话，先去 https://obsidian.md 下载安装（免费）。装完打开，随便建一个「库」（vault）——就是一个存笔记的文件夹，名字随意，比如 <code>我的笔记</code>。</p>
@@ -72,7 +78,7 @@ strong{font-weight:800}
 <p>下面两种方式任选其一，效果一样。</p>
 <blockquote><p>装起来不复杂，也不用你懂技术。 你先装一个 WorkBuddy（免费），然后把下面那段话复制给它，它会帮你把文件放好。 最后你只要在 Obsidian 里点两下开关就行。</p></blockquote>
 <hr>
-<h3>方式 A：交给 WorkBuddy 自动装（推荐）</h3>
+<h3>方式 A：交给 WorkBuddy 自动装（可选）</h3>
 <h4>先把这三样备齐</h4>
 <table><thead><tr><th>需要什么</th><th>怎么弄</th></tr></thead><tbody><tr><td>① Obsidian</td><td>没装的话去 https://obsidian.md 下载安装（免费），建一个库（就是一个文件夹）</td></tr><tr><td>② WorkBuddy</td><td>去 https://www.workbuddy.cn 下载安装，登录（免费）</td></tr><tr><td>③ Life OS 插件包</td><td>客服会发你一个 zip 文件，存到「下载」文件夹就行</td></tr></tbody></table>
 <blockquote><p>三样都有了再往下走。缺哪样，先把哪样装好。</p></blockquote>
@@ -126,24 +132,25 @@ strong{font-weight:800}
 <hr>
 
 <hr>
-<h3>方式 B：自己手动装（5 步）</h3>
+<h3>方式 B：自己手动装（推荐，5 步）</h3>
 <h4>第 1 步：解压</h4>
 <p>把收到的 zip 解压。解压后你会看到一个文件夹，名字类似：</p>
 <pre><code>
-life-os-0.15.28-通用版
+life-os-0.15.38-通用版
 </code></pre>
 <h4>第 2 步：改名（⚠️ 最容易错的一步）</h4>
 <p><strong>把这个文件夹改名为 <code>life-os</code></strong>（全小写，中间一个短横线，不要有空格）。</p>
-<blockquote><p>为什么要改名：Obsidian 靠文件夹名识别插件。名字不对，插件装上去也不会出现。 这一步 90% 的「装完看不到」都是这里错了。</p></blockquote>
-<p>改完以后，文件夹里的内容应该是这样（5～6 个文件平铺）：</p>
+<blockquote><p>为什么要改名：Obsidian 靠文件夹名识别插件。名字不对，插件装上去也不会出现。 最常见的原因就是文件夹名不对，其次是没点刷新。</p></blockquote>
+<p>改完以后，文件夹里的内容应该是这样（约 5 个文件 + assets / lib 两个目录）：</p>
 <pre><code>
 life-os/
 ├── main.js          ← 核心程序
 ├── styles.css       ← 样式
 ├── manifest.json    ← 身份文件
-├── data.json        ← 版本标识（通用版/Pro版靠它区分）
 ├── README-安装.md
-└── 隐私白皮书.md
+├── 隐私白皮书.md
+├── assets/          ← 皮肤背景图
+└── lib/             ← 地图组件
 </code></pre>
 <h4>第 3 步：放进插件目录</h4>
 <ol><li>打开你的 Obsidian 库文件夹（就是那个存笔记的文件夹）。</li><li>里面应该有一个隐藏文件夹叫 <code>.obsidian</code>。</li></ol>
@@ -162,14 +169,14 @@ life-os/
 <p>第一次打开会自动弹向导，只问两件事：</p>
 <ol><li><strong>选皮肤</strong>：森绿 / 羊皮纸 / 天青（随时能改，随便选）</li><li><strong>选模式</strong>：选「<strong>纯单机</strong>」</li></ol>
 <blockquote><p>通用版<strong>没有</strong>「连接 Notion」这个选项，这是正常的——通用版本身就没有 Notion 功能，不是没装好。</p></blockquote>
-<p>点完，插件会自动建好 <code>Life OS/</code> 目录和十五个库的空架子。<strong>看到一堆空页面是正常的，记一条就有了。</strong></p>
+<p>点完，插件会自动建好 <code>Life OS/</code> 的目录结构。<strong>看到空页面是正常的，记一条就有了。连接 Notion 的库映射需另行配置。</strong></p>
 <hr>
 
 <hr>
 <h2 id="use">二、怎么用</h2>
 <p>装好之后从这里开始。</p>
 
-<blockquote><p>版本：v0.15.28 · 适用于「通用版」与「Pro 版」 这份文档写给第一次接触 Obsidian 的人。照着做，10 分钟能装完。 装的过程中卡住，随时发消息来问，不用自己硬扛。</p></blockquote>
+<blockquote><p>版本：0.15.38 · 适用于「通用版」与「Pro 版」 这份文档写给第一次接触 Obsidian 的人。照着做，10 分钟能装完。 装的过程中卡住，随时发消息来问，不用自己硬扛。</p></blockquote>
 <hr><h3>装上以后，先干这一件事</h3>
 <p>别急着研究所有功能。<strong>先记一条，把闭环跑通：</strong></p>
 <p>打开 <strong>闪念</strong> 页，在输入框写一句话（比如「今天开始用 Life OS」），点 <strong>记下</strong>。</p>
@@ -187,7 +194,7 @@ life-os/
 <p>设置 → Life OS → 外观。通用版有 1 套皮肤（简洁）+ 3 套主题（森绿 / 羊皮纸 / 天青）。</p>
 <h3>备份（建议每周一次）</h3>
 <p>按 <code>Command + P</code>（Windows 是 <code>Ctrl + P</code>）打开命令面板，搜「<strong>备份：打包插件状态</strong>」。</p>
-<p>它会把插件的设置和关键数据打包到 <code>Life OS/_系统/备份/</code>。<strong>注意：只备份插件状态，不备份你的笔记正文</strong>——笔记本身就在你的库里，不需要额外备份。</p>
+<p>它会把插件的设置和关键数据打包到 <code>Life OS/_系统/备份/</code>。<strong>注意：只备份插件状态，不备份你的笔记正文</strong>——笔记仍要单独备份：建议定期把整个库（含附件与配置）另存到独立位置，并验证能否恢复。</p>
 <h3>恢复</h3>
 <p>命令面板搜「<strong>备份：从备份恢复</strong>」。恢复前它会自动把当前状态再备份一份，所以点错了也能退回来。</p>
 <h3>生成年度报告</h3>
@@ -206,7 +213,7 @@ life-os/
 <p><strong>都是普通的 Markdown 和 JSON 文件</strong>，用任何文本编辑器都能打开看。插件卸载了，这些文件还在。</p>
 <hr>
 <h3>使用中的问题</h3>
-<p><strong>Q：装完在插件列表里找不到 Life OS？</strong> 先检查两件事：① 文件夹是不是叫 <code>life-os</code>（不是 <code>life-os-0.15.28-通用版</code>）；② 点没点「刷新」那个转圈图标。这两条占九成。</p>
+<p><strong>Q：装完在插件列表里找不到 Life OS？</strong> 先检查两件事：① 文件夹是不是叫 <code>life-os</code>（不是 <code>life-os-0.15.38-通用版</code>）；② 点没点「刷新」那个转圈图标。这两条最常见。</p>
 <p><strong>Q：打开了但页面全是空的？</strong> 正常。插件刚装好没有数据，记一条就有了。</p>
 <p><strong>Q：设置里找不到「Notion 同步」？</strong> 通用版本来就没有。要 Notion 功能请用 Pro 版，并另购 Notion 模板。</p>
 <p><strong>Q：会不会改我的其他笔记？</strong> 不会。插件只写 <code>Life OS/</code> 这一个目录，不碰你原有的笔记。</p>
@@ -233,19 +240,11 @@ life-os/
 <h3>装的时候卡住</h3>
 
 <p><strong>Q：WorkBuddy 找不到我的库怎么办？</strong> 告诉它库的完整路径。不知道路径的话：打开 Obsidian → 左下角显示库名 → 右键 → 「在访达中显示」（Mac）或「在资源管理器中显示」（Windows）。</p>
-<p><strong>Q：装完在插件列表里看不到？</strong> 八成是文件夹名不对。让 WorkBuddy 检查：文件夹必须叫 <code>life-os</code>，不能是 <code>life-os-0.15.28-通用版</code>。</p>
+<p><strong>Q：装完在插件列表里看不到？</strong> 常见原因是文件夹名不对。让 WorkBuddy 检查：文件夹必须叫 <code>life-os</code>，不能是 <code>life-os-0.15.38-通用版</code>。</p>
 <p><strong>Q：WorkBuddy 说没有权限？</strong> 把 WorkBuddy 的文件夹访问权限打开（macOS：系统设置 → 隐私与安全性 → 完全磁盘访问权限 → 勾上 WorkBuddy），然后重来一次。</p>
 <p><strong>Q：不想用 WorkBuddy，能不能自己装？</strong> 可以，往上翻看「方式 B：自己手动装」，步骤一样，只是自己动手。</p>
 
 <hr>
-<h2>给客服（你）用的备注</h2>
-<p><strong>发货时只发两样：</strong></p>
-<ol><li>插件 zip（通用版或 Pro 版，按客户买的发）</li><li>这一页的链接</li></ol>
-<p>客户问怎么装、怎么用，都让他看这一页。不用再发别的文件。</p>
-<p><strong>客户还是搞不定怎么办：</strong> 先让他把 WorkBuddy 的截图发来，看卡在哪一步。真正卡死（比如系统权限、杀毒软件拦截）才需要你远程——这种情况应该很少。</p>
-<p><strong>一个关键判断：</strong> 如果客户连 Obsidian 都没装、WorkBuddy 也没装，那他要装的其实是三样东西，这时候远程一次可能更省双方时间。别硬推自助。</p>
-<hr>
-<p>*文档版本 v1.0 · 2026-12-03*</p>
 <footer class="footer"><span>© 活在当下 Life OS · 江西亲临信息咨询有限公司</span><span><a href="index.html">返回首页</a></span></footer>
 </div>
 </body>
